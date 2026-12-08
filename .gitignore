@@ -1,0 +1,9 @@
+.DS_Store
+*.bin
+*.hex
+*.rom
+*.img
+*.csv
+*.log
+auto-studio-report*.json
+local-data/

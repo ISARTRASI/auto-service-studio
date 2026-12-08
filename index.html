@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Auto Service Studio</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <header class="top">
+    <strong>AUTO / STUDIO</strong>
+    <nav aria-label="Разделы"><a href="#logs">Логи</a><a href="#firmware">Файлы</a><a href="#journal">Журнал</a></nav>
+    <span class="badge">Офлайн</span>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow">Рабочее место / 01</p>
+      <h1 id="title">Локальная автостудия</h1>
+      <p class="lede">Разбор диагностических логов, сверка файлов и журнал работ. Без подключения к машине и без отправки файлов.</p>
+    </section>
+    <aside class="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">Помощник</h2>
+      <p id="guide" role="status">Начни с демо-лога или открой свой CSV в разделе «Логи».</p>
+    </aside>
+    <div class="grid">
+      <section id="logs" class="card">
+        <p class="eyebrow">01 / Диагностика</p>
+        <h2>Разбор CSV-лога</h2>
+        <p class="hint">UTF-8, до 2 МБ. Колонки: <code>time_s</code>, <code>rpm</code>, <code>coolant_c</code>, <code>voltage_v</code>. Достаточно времени и одного сигнала.</p>
+        <div class="row"><label for="log-file">Файл лога <input id="log-file" type="file" accept=".csv,text/csv"></label><button id="demo" type="button">Открыть демо-лог</button></div>
+        <p id="log-status" role="status">Лог не выбран.</p>
+        <div id="metrics" class="metrics"></div>
+        <div id="chart-controls" hidden>
+          <label for="signal">Сигнал <select id="signal"></select></label>
+          <p class="hint">По горизонтали — время в секундах.</p>
+          <svg id="chart" viewBox="0 0 640 180" role="img"></svg>
+        </div>
+      </section>
+      <section id="firmware" class="card">
+        <p class="eyebrow">02 / Анализ файла</p>
+        <h2>Сверка прошивки</h2>
+        <p class="hint">Сравни SHA-256 файла с контрольной суммой из доверенного источника. Совпадение не подтверждает совместимость с блоком.</p>
+        <label for="fw-file">Локальный файл, до 64 МБ <input id="fw-file" type="file"></label>
+        <label for="expected">Эталон SHA-256, если есть <input id="expected" placeholder="64 шестнадцатеричных символа" autocomplete="off" spellcheck="false" maxlength="80"></label>
+        <button id="check" type="button">Рассчитать и сверить</button>
+        <p id="fw-status" role="status">Файл не выбран.</p>
+        <output id="digest" class="digest" aria-label="Контрольная сумма SHA-256" hidden></output>
+        <h3>Чек-лист подготовки</h3>
+        <fieldset id="checklist">
+          <legend class="sr">Проверки перед работой</legend>
+          <label><input type="checkbox"> Модель и идентификатор блока подтверждены</label>
+          <label><input type="checkbox"> Файл и версия сверены со штатной документацией</label>
+          <label><input type="checkbox"> Есть резервная копия и план восстановления</label>
+          <label><input type="checkbox"> Подтверждены штатный инструмент и требования к питанию</label>
+        </fieldset>
+        <p id="check-progress" class="hint" role="status">Отмечено: 0 из 4.</p>
+      </section>
+      <section id="journal" class="card wide">
+        <p class="eyebrow">03 / Журнал</p>
+        <h2>Сессия</h2>
+        <p class="hint">Экспортирует результаты открытой сессии, отметки и твою заметку. Сырые логи и файлы прошивок в отчёт не попадают.</p>
+        <label for="note">Заметка <textarea id="note" rows="3" maxlength="1500" placeholder="Например: что проверил и что осталось"></textarea></label>
+        <button id="export" type="button" class="accent">Скачать отчёт JSON</button>
+        <p id="journal-status" class="hint" role="status">Сессия держится до закрытия страницы.</p>
+      </section>
+    </div>
+  </main>
+  <footer>Прототип · Только просмотр и анализ · Запись в ЭБУ не поддерживается</footer>
+</body>
+</html>
